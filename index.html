@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comma Separator | Format Lists Instantly</title>
+    <meta name="description" content="A fast, beautiful utility to convert column lists to comma-separated text and vice versa.">
+    
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons for Crisp UI Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <i class="ph ph-brackets-curly logo-icon"></i>
+                <h1>Data<span>Format</span></h1>
+            </div>
+            <p class="subtitle">Instantly convert between lists and comma-separated values.</p>
+        </header>
+
+        <div class="workspace">
+            <!-- Left Panel: Input -->
+            <div class="panel input-panel">
+                <div class="panel-header">
+                    <h2>Input</h2>
+                    <span class="badge" id="input-count">0 items</span>
+                </div>
+                <div class="editor-container">
+                    <textarea id="input-text" placeholder="Paste your list or comma-separated text here...&#10;&#10;apple&#10;banana&#10;orange&#10;&#10;OR&#10;&#10;apple, banana, orange"></textarea>
+                </div>
+                <div class="panel-actions">
+                    <button class="btn btn-secondary" id="clear-btn">
+                        <i class="ph ph-trash"></i> Clear
+                    </button>
+                    <button class="btn btn-secondary" id="paste-btn">
+                        <i class="ph ph-clipboard"></i> Paste
+                    </button>
+                </div>
+            </div>
+
+            <!-- Middle: Controls -->
+            <div class="controls-panel">
+                <div class="control-group">
+                    <label class="control-label">Conversion</label>
+                    <button class="btn btn-primary action-btn" id="to-comma-btn" title="Convert to Comma Separated">
+                        <i class="ph ph-list-dashes"></i>
+                        <i class="ph ph-arrow-right"></i>
+                        <i class="ph ph-quotes"></i>
+                    </button>
+                    <button class="btn btn-primary action-btn" id="to-list-btn" title="Convert to Line Separated">
+                        <i class="ph ph-quotes"></i>
+                        <i class="ph ph-arrow-right"></i>
+                        <i class="ph ph-list-dashes"></i>
+                    </button>
+                </div>
+
+                <div class="control-group options-group">
+                    <label class="control-label">Options</label>
+                    
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="remove-duplicates" checked>
+                        <span class="checkmark"></span>
+                        <span class="option-text">Remove Duplicates</span>
+                    </label>
+                    
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="add-quotes">
+                        <span class="checkmark"></span>
+                        <span class="option-text">Wrap in 'Quotes'</span>
+                    </label>
+
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="remove-spaces" checked>
+                        <span class="checkmark"></span>
+                        <span class="option-text">Trim Spaces</span>
+                    </label>
+                    
+                    <div class="separator-input">
+                        <label for="custom-separator">Separator:</label>
+                        <input type="text" id="custom-separator" value=", " maxlength="5">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Output -->
+            <div class="panel output-panel">
+                <div class="panel-header">
+                    <h2>Output</h2>
+                    <span class="badge" id="output-count">0 items</span>
+                </div>
+                <div class="editor-container">
+                    <textarea id="output-text" readonly placeholder="Your formatted text will appear here..."></textarea>
+                </div>
+                <div class="panel-actions right-align">
+                    <button class="btn btn-success" id="copy-btn">
+                        <i class="ph ph-copy"></i> Copy Result
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Toast Notification -->
+        <div id="toast" class="toast">
+            <i class="ph ph-check-circle"></i>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
